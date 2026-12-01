@@ -80,7 +80,14 @@ button:not(:disabled){cursor:pointer}
 button:not(.remove-btn):not(.crossword-cell),select{box-shadow:inset 1px 2px 2px #ffffff69,inset -1px -3px 4px #0002,0 3px 0 #29192844;border-radius:14px}
 button:active:not(:disabled){translate:0 2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,h2.brand-font{color:var(--deep)!important}main button.brand-font{background-color:var(--deep)!important;color:#fff!important}</style><style>:root{--subject-canvas:#FCEDA3;--subject-ink:#6B4511;--relief:inset 1px 2px 2px #ffffff80,inset -1px -3px 4px #00000015,0 3px 0 #24202445}body{background:var(--subject-canvas)!important;font-family:Arial,sans-serif}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #00668c;outline-offset:3px}button:not(.crossword-cell):not(.letter):not(.segment),.card-front,.card-back,.mode-card,.qcard,.answer,.setup-box,.win-card,.prompt,.glass-panel{border-radius:14px;box-shadow:var(--relief)}header{background:var(--subject-ink);color:white;padding:15px;border-radius:16px}header h1{color:white!important}.mode-btn,#screen-signin>div:has(select){background:#fff8d9!important;border:3px solid #9f8549}.glass-panel{backdrop-filter:none}main .brand-font{font-family:Arial,sans-serif!important}main [style*="color:#E65100"]{color:#664313!important}header h1{background:var(--subject-ink)!important;color:#fff!important;font-family:Arial,sans-serif;font-weight:900;letter-spacing:.015em;text-shadow:none!important;line-height:1.12;border-radius:14px;padding:clamp(7px,1vw,14px) clamp(10px,1.4vw,18px)}main,.mode-btn,#screen-question>div:has(#question-text){background-color:#fff!important}header{background:var(--subject-ink)}</style></head>
+main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,h2.brand-font{color:var(--deep)!important}main button.brand-font{background-color:var(--deep)!important;color:#fff!important}</style><style>:root{--subject-canvas:#FCEDA3;--subject-ink:#6B4511;--relief:inset 1px 2px 2px #ffffff80,inset -1px -3px 4px #00000015,0 3px 0 #24202445}body{background:var(--subject-canvas)!important;font-family:Arial,sans-serif}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #00668c;outline-offset:3px}button:not(.crossword-cell):not(.letter):not(.segment),.card-front,.card-back,.mode-card,.qcard,.answer,.setup-box,.win-card,.prompt,.glass-panel{border-radius:14px;box-shadow:var(--relief)}header{background:var(--subject-ink);color:white;padding:15px;border-radius:16px}header h1{color:white!important}.mode-btn,#screen-signin>div:has(select){background:#fff8d9!important;border:3px solid #9f8549}.glass-panel{backdrop-filter:none}main .brand-font{font-family:Arial,sans-serif!important}header h1{background:var(--subject-ink)!important;color:#fff!important;font-family:Arial,sans-serif;font-weight:900;letter-spacing:.015em;text-shadow:none!important;line-height:1.12;border-radius:14px;padding:clamp(7px,1vw,14px) clamp(10px,1.4vw,18px)}main,.mode-btn,#screen-question>div:has(#question-text){background-color:#fff!important}header{background:var(--subject-ink)}main{color:#302516}main .door-btn{background:#fffdf7;color:#302516;border:2px solid #967c55}main .door-btn:hover:enabled{background:#fff1ba}main .door-btn:disabled{opacity:1}main .option-letter{background:#604110;color:#fff}
+main h2.brand-font,main h3.brand-font,#question-text,#riddle-text,#riddle-type-label{color:#54370d!important}
+main button.brand-font{color:white!important;background:#604110!important}
+#feedback-message.text-emerald-600{color:#164c32;background:#e2f5e9}
+#feedback-message.text-amber-700,#riddle-feedback.text-amber-700,#riddle-hint{color:#553900;background:#fff2bd}
+#feedback-message.text-red-600,#riddle-feedback.text-red-600{color:#751c26;background:#ffeaec}
+main select,main input{color:#302516;background:white}main input::placeholder{color:#655a50;opacity:1}
+</style></head>
 <body class="min-h-screen flex flex-col items-center p-4 sm:p-8">
 
   <!-- HEADER -->
@@ -92,7 +99,7 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
     <!-- SCREEN 0: STUDENT SIGN-IN -->
     <div id="screen-signin" class="flex flex-col items-center text-center py-8">
       
-      <h2 class="text-3xl sm:text-4xl brand-font mb-4" style="color:#E65100;">Choose an agent</h2>
+      <h2 class="text-3xl sm:text-4xl brand-font mb-4" style="color:#604110;">Choose an agent</h2>
       
       <div class="w-full max-w-md bg-orange-50/80 p-6 rounded-2xl border-2 border-dashed border-orange-300 mb-8">
         <label for="student-name-input" class="block text-left text-sm font-extrabold text-orange-900 mb-2 uppercase tracking-wider">
@@ -102,7 +109,7 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
       </div>
       <button onclick="handleSignIn()" id="btn-signin"
               class="px-10 py-4 text-white text-2xl rounded-2xl brand-font shadow-lg transition transform hover:scale-105 active:scale-95 flex items-center gap-3"
-              style="background-color:#E65100;">
+              style="background-color:#604110;">
         Play
       </button>
     </div>
@@ -110,14 +117,14 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
     <!-- SCREEN 1: MODE SELECT -->
     <div id="screen-mode" class="flex flex-col items-center text-center py-8" style="display:none;">
       
-      <h2 class="text-3xl sm:text-4xl brand-font mb-2" style="color:#E65100;">Welcome, <span id="player-welcome-name">Agent</span>!</h2>
+      <h2 class="text-3xl sm:text-4xl brand-font mb-2" style="color:#604110;">Welcome, <span id="player-welcome-name">Agent</span>!</h2>
       
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-2xl mb-8">
         <button onclick="startGame(false)"
                 class="mode-btn flex flex-col items-center p-8 rounded-2xl shadow-xl cursor-pointer"
                 style="background-color:#FFE0B2;">
           <div class="text-6xl mb-3">🏆</div>
-          <h3 class="text-2xl brand-font mb-2" style="color:#E65100;">Challenge Mode</h3>
+          <h3 class="text-2xl brand-font mb-2" style="color:#604110;">Challenge Mode</h3>
           <p class="text-sm font-bold text-stone-700 leading-relaxed">
             Three chances.
           </p>
@@ -126,7 +133,7 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
                 class="mode-btn flex flex-col items-center p-8 rounded-2xl shadow-xl cursor-pointer"
                 style="background-color:#FFE0B2;">
           <div class="text-6xl mb-3">📖</div>
-          <h3 class="text-2xl brand-font mb-2" style="color:#E65100;">Practice Mode</h3>
+          <h3 class="text-2xl brand-font mb-2" style="color:#604110;">Practice Mode</h3>
           <p class="text-sm font-bold text-stone-700 leading-relaxed">
             Unlimited tries with hints.
           </p>
@@ -152,7 +159,7 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
             Chances: 3
           </span>
           <span class="font-extrabold px-4 py-1.5 rounded-full text-base shadow-sm border"
-                style="background-color:#FFE0B2; border-color:#F2B269; color:#E65100;">
+                style="background-color:#FFE0B2; border-color:#F2B269; color:#604110;">
             Door <span id="door-number">1</span> of 20
           </span>
         </div>
@@ -160,14 +167,14 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
 
       <!-- HINT STRIP -->
       <div class="w-full rounded-xl px-4 py-2 mb-6 text-xs sm:text-sm font-extrabold text-center shadow-inner"
-           style="background-color:#FFE0B2; color:#E65100;">
+           style="background-color:#FFE0B2; color:#604110;">
         💡 Reference Hint: Product (What it is) · Price (What it costs) · Place (Where it sells) · Promotion (The story)
       </div>
 
       <!-- QUESTION TEXT -->
       <div class="border-4 p-6 sm:p-8 rounded-2xl w-full mb-6 shadow-inner"
            style="background-color:#FFF8F0; border-color:#F2B269;">
-        <p id="question-text" class="text-xl sm:text-2xl font-black brand-font leading-snug" style="color:#E65100;"></p>
+        <p id="question-text" class="text-xl sm:text-2xl font-black brand-font leading-snug" style="color:#604110;"></p>
       </div>
 
       <!-- OPTIONS CONTAINER -->
@@ -180,17 +187,17 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
     <!-- SCREEN 3: RIDDLE CHECKPOINT -->
     <div id="screen-riddle" class="flex flex-col items-center text-center py-8" style="display:none;">
       <div class="text-6xl mb-4 floating-anim">🔐🔒</div>
-      <h2 class="text-3xl sm:text-4xl brand-font mb-4" style="color:#E65100;">Solve the riddle</h2>
+      <h2 class="text-3xl sm:text-4xl brand-font mb-4" style="color:#604110;">Solve the riddle</h2>
       
       <div class="p-6 sm:p-8 rounded-2xl w-full max-w-2xl shadow-xl mb-8 border-4 bg-orange-50/60"
            style="border-color:#F2B269;">
         <p class="text-md font-extrabold mb-2 uppercase tracking-widest text-orange-600" id="riddle-type-label"></p>
-        <p id="riddle-text" class="text-xl sm:text-2xl font-black brand-font mb-6" style="color:#E65100;"></p>
+        <p id="riddle-text" class="text-xl sm:text-2xl font-black brand-font mb-6" style="color:#604110;"></p>
         <input type="text" id="riddle-input" placeholder="Your answer" autocomplete="off"
                class="w-full px-4 py-3 text-xl sm:text-2xl text-center border-2 border-orange-300 rounded-xl focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100 font-bold mb-4">
         <button onclick="checkRiddle()"
                 class="w-full text-white text-xl sm:text-2xl py-3.5 rounded-xl brand-font shadow-lg transition transform hover:scale-105 active:scale-95"
-                style="background-color:#E65100;">
+                style="background-color:#604110;">
           Check answer
         </button>
       </div>
@@ -203,10 +210,10 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
 
 <div id="screen-win" class="flex flex-col items-center text-center py-10" style="display:none;">
       <div class="text-8xl mb-6 floating-anim">🏆🎉👑</div>
-      <h2 class="text-4xl sm:text-5xl brand-font mb-4" style="color:#E65100;">Room complete</h2>
+      <h2 class="text-4xl sm:text-5xl brand-font mb-4" style="color:#604110;">Room complete</h2>
       <div class="p-8 rounded-3xl shadow-2xl max-w-2xl border-4 bg-orange-50/50"
            style="border-color:#F2B269;">
-        <p class="text-2xl sm:text-3xl font-black leading-relaxed brand-font mb-4" style="color:#E65100;">
+        <p class="text-2xl sm:text-3xl font-black leading-relaxed brand-font mb-4" style="color:#604110;">
           Congratulations, <span id="win-player-name" class="underline decoration-wavy decoration-orange-400">Agent</span>!
         </p>
         
@@ -432,7 +439,7 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
   let practiceMode = false;
 
   // Option colors (shades of dark vibrant orange/red-orange supporting high-contrast white text)
-  const optionButtonColors = ['#E65100', '#D84315', '#EF6C00', '#F4511E'];
+
 
   // DOM Elements
   const screenSignin    = document.getElementById('screen-signin');
@@ -576,8 +583,8 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
     q.options.forEach((opt, idx) => {
       const btn = document.createElement('button');
       btn.className = 'door-btn w-full min-h-[70px] text-white text-md sm:text-lg font-extrabold py-3.5 px-6 rounded-2xl shadow-md text-left flex items-center';
-      btn.style.backgroundColor = optionButtonColors[idx];
-      btn.innerHTML = `<span class="bg-white/20 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 font-black shrink-0">${String.fromCharCode(65 + idx)}</span> <span class="leading-snug">${opt}</span>`;
+
+      btn.innerHTML = `<span class="option-letter rounded-full w-8 h-8 flex items-center justify-center mr-3 font-black shrink-0">${String.fromCharCode(65 + idx)}</span> <span class="leading-snug">${opt}</span>`;
       btn.onclick = () => checkAnswer(idx);
       container.appendChild(btn);
     });

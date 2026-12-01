@@ -10,7 +10,7 @@
   <style>
     body {
       font-family: 'Nunito', sans-serif;
-      background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+      background: #FFF3E0;
       color: #3E2723;
     }
     h1, h2, h3, .brand-font { 
@@ -72,7 +72,7 @@
     }
   </style>
 <style>:root{--grade:#FCEDA3;--deep:#6B4511;--cream:#fffdf7;--clay:inset 2px 3px 4px #ffffffb3,inset -3px -5px 7px #24122221,0 5px 0 color-mix(in srgb,var(--deep) 42%,transparent),0 10px 20px #32212c20}
-body{background:radial-gradient(ellipse at top left,var(--cream),transparent 65%),var(--grade)!important;font-family:'Avenir Next',Arial,sans-serif}
+body{background:var(--cream),var(--grade)!important;font-family:'Avenir Next',Arial,sans-serif}
 h1,h2,h3,.brand-font,.game-title{font-family:'Avenir Next',Arial,sans-serif!important;font-weight:900;letter-spacing:-.025em}
 button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:4px solid #1471b8;outline-offset:3px}
 button:not(:disabled){cursor:pointer}
@@ -80,37 +80,20 @@ button:not(:disabled){cursor:pointer}
 button:not(.remove-btn):not(.crossword-cell),select{box-shadow:inset 1px 2px 2px #ffffff69,inset -1px -3px 4px #0002,0 3px 0 #29192844;border-radius:14px}
 button:active:not(:disabled){translate:0 2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,h2.brand-font{color:var(--deep)!important}main button.brand-font{background-color:var(--deep)!important;color:#fff!important}</style></head>
+main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,h2.brand-font{color:var(--deep)!important}main button.brand-font{background-color:var(--deep)!important;color:#fff!important}</style><style>:root{--subject-canvas:#FCEDA3;--subject-ink:#6B4511;--relief:inset 1px 2px 2px #ffffff80,inset -1px -3px 4px #00000015,0 3px 0 #24202445}body{background:var(--subject-canvas)!important;font-family:Arial,sans-serif}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #00668c;outline-offset:3px}button:not(.crossword-cell):not(.letter):not(.segment),.card-front,.card-back,.mode-card,.qcard,.answer,.setup-box,.win-card,.prompt,.glass-panel{border-radius:14px;box-shadow:var(--relief)}header{background:var(--subject-ink);color:white;padding:15px;border-radius:16px}header h1{color:white!important}.mode-btn,#screen-signin>div:has(select){background:#fff8d9!important;border:3px solid #9f8549}.glass-panel{backdrop-filter:none}main .brand-font{font-family:Arial,sans-serif!important}main [style*="color:#E65100"]{color:#664313!important}</style></head>
 <body class="min-h-screen flex flex-col items-center p-4 sm:p-8">
 
   <!-- HEADER -->
-  <header class="w-full max-w-4xl text-center mb-6 mt-4">
-    <div class="inline-block floating-anim text-6xl mb-3">🛍️✨</div>
-    <h1 class="text-4xl sm:text-5xl drop-shadow-sm mb-2" style="color:#E65100;">
-      Marketplace Escape Room! 🔐
-    </h1>
-    <p class="text-lg sm:text-xl font-extrabold max-w-2xl mx-auto" style="color:#D84315;">
-      Solve puzzles about product, price, place, and promotion.
-    </p>
-    <div class="flex justify-center gap-1 mt-4 flex-wrap max-w-2xl mx-auto">
-      <span class="key-chip">Product 📦</span>
-      <span class="key-chip">Price 🏷️</span>
-      <span class="key-chip">Place 📍</span>
-      <span class="key-chip">Promotion 📣</span>
-      <span class="key-chip">Slogan 🔥</span>
-    </div>
-  </header>
+  <header class="w-full max-w-4xl text-center mb-6 mt-4"><h1 class="text-4xl sm:text-5xl">Marketplace Escape Room</h1></header>
 
   <!-- MAIN CARD CONTAINER -->
   <main class="w-full max-w-4xl glass-panel rounded-3xl shadow-2xl p-6 sm:p-10 relative overflow-hidden mb-8">
 
     <!-- SCREEN 0: STUDENT SIGN-IN -->
     <div id="screen-signin" class="flex flex-col items-center text-center py-8">
-      <div class="text-7xl mb-4">🧑‍✈️🔍</div>
+      
       <h2 class="text-3xl sm:text-4xl brand-font mb-4" style="color:#E65100;">Choose an agent</h2>
-      <p class="text-lg mb-8 max-w-xl text-stone-600 font-medium">
-        
-      </p>
+      
       <div class="w-full max-w-md bg-orange-50/80 p-6 rounded-2xl border-2 border-dashed border-orange-300 mb-8">
         <label for="student-name-input" class="block text-left text-sm font-extrabold text-orange-900 mb-2 uppercase tracking-wider">
           Agent
@@ -126,11 +109,9 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
 
     <!-- SCREEN 1: MODE SELECT -->
     <div id="screen-mode" class="flex flex-col items-center text-center py-8" style="display:none;">
-      <div class="text-7xl mb-4">🚪🗝️</div>
+      
       <h2 class="text-3xl sm:text-4xl brand-font mb-2" style="color:#E65100;">Welcome, <span id="player-welcome-name">Agent</span>!</h2>
-      <p class="text-lg mb-8 text-stone-600 font-medium max-w-xl">
-        Select your mission type below. Choose your challenge level to start unlocking doors!
-      </p>
+      
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-2xl mb-8">
         <button onclick="startGame(false)"
                 class="mode-btn flex flex-col items-center p-8 rounded-2xl shadow-xl cursor-pointer"
@@ -138,7 +119,7 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
           <div class="text-6xl mb-3">🏆</div>
           <h3 class="text-2xl brand-font mb-2" style="color:#E65100;">Challenge Mode</h3>
           <p class="text-sm font-bold text-stone-700 leading-relaxed">
-            3 total lives. Wrong answers deduct a life. Hit 0 and you get locked out of the marketplace!
+            Three chances.
           </p>
         </button>
         <button onclick="startGame(true)"
@@ -147,12 +128,12 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
           <div class="text-6xl mb-3">📖</div>
           <h3 class="text-2xl brand-font mb-2" style="color:#E65100;">Practice Mode</h3>
           <p class="text-sm font-bold text-stone-700 leading-relaxed">
-            Infinite lives. Practice stress-free with interactive hints to help you correct mistakes.
+            Unlimited tries with hints.
           </p>
         </button>
       </div>
       <button onclick="goBackToSignIn()" class="text-orange-700 hover:text-orange-950 font-bold underline transition">
-        ← Change Name
+        ← Change agent
       </button>
     </div>
 
@@ -199,20 +180,18 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
     <!-- SCREEN 3: RIDDLE CHECKPOINT -->
     <div id="screen-riddle" class="flex flex-col items-center text-center py-8" style="display:none;">
       <div class="text-6xl mb-4 floating-anim">🔐🔒</div>
-      <h2 class="text-3xl sm:text-4xl brand-font mb-4" style="color:#E65100;">Riddle Security Lock!</h2>
-      <p class="text-lg mb-8 max-w-xl text-stone-600 font-medium">
-        Checkpoint! Solve this randomized riddle to unlock the next set of marketplace doors.
-      </p>
+      <h2 class="text-3xl sm:text-4xl brand-font mb-4" style="color:#E65100;">Solve the riddle</h2>
+      
       <div class="p-6 sm:p-8 rounded-2xl w-full max-w-2xl shadow-xl mb-8 border-4 bg-orange-50/60"
            style="border-color:#F2B269;">
         <p class="text-md font-extrabold mb-2 uppercase tracking-widest text-orange-600" id="riddle-type-label"></p>
         <p id="riddle-text" class="text-xl sm:text-2xl font-black brand-font mb-6" style="color:#E65100;"></p>
-        <input type="text" id="riddle-input" placeholder="Type your riddle answer here..." autocomplete="off"
+        <input type="text" id="riddle-input" placeholder="Your answer" autocomplete="off"
                class="w-full px-4 py-3 text-xl sm:text-2xl text-center border-2 border-orange-300 rounded-xl focus:outline-none focus:border-orange-500 focus:ring-4 focus:ring-orange-100 font-bold mb-4">
         <button onclick="checkRiddle()"
                 class="w-full text-white text-xl sm:text-2xl py-3.5 rounded-xl brand-font shadow-lg transition transform hover:scale-105 active:scale-95"
                 style="background-color:#E65100;">
-          Unlock Next Doors! 🔓
+          Check answer
         </button>
       </div>
       <p id="riddle-hint" class="text-base font-bold italic mb-3 bg-yellow-50 text-yellow-800 px-4 py-2.5 rounded-xl border border-yellow-200 max-w-xl mx-auto shadow-sm" style="display:none;"></p>
@@ -220,47 +199,43 @@ main{background:#fffdf7!important;border-color:var(--grade)!important}header h1,
     </div>
 
     <!-- SCREEN 4: WIN -->
-    <div id="screen-win" class="flex flex-col items-center text-center py-10" style="display:none;">
+    
+
+<div id="screen-win" class="flex flex-col items-center text-center py-10" style="display:none;">
       <div class="text-8xl mb-6 floating-anim">🏆🎉👑</div>
-      <h2 class="text-4xl sm:text-5xl brand-font mb-4" style="color:#E65100;">Mission Accomplished!</h2>
+      <h2 class="text-4xl sm:text-5xl brand-font mb-4" style="color:#E65100;">Room complete</h2>
       <div class="p-8 rounded-3xl shadow-2xl max-w-2xl border-4 bg-orange-50/50"
            style="border-color:#F2B269;">
         <p class="text-2xl sm:text-3xl font-black leading-relaxed brand-font mb-4" style="color:#E65100;">
           Congratulations, <span id="win-player-name" class="underline decoration-wavy decoration-orange-400">Agent</span>!
         </p>
-        <p class="text-lg sm:text-xl font-bold leading-relaxed text-stone-700">
-          You solved the four marketing puzzles and escaped!
-        </p>
+        
       </div>
       <button onclick="resetGame()" 
               class="mt-10 bg-orange-900 hover:bg-orange-950 text-white text-xl py-4 px-10 rounded-2xl font-extrabold shadow-lg transition transform hover:scale-105 active:scale-95">
-        Play Again & Randomize! 🔄
+        Play again
       </button>
     </div>
 
     <!-- SCREEN 5: GAME OVER -->
     <div id="screen-game-over" class="flex flex-col items-center text-center py-10" style="display:none;">
       <div class="text-8xl mb-6">🔒💥</div>
-      <h2 class="text-4xl sm:text-5xl brand-font text-red-600 mb-4">Locked Out!</h2>
+      <h2 class="text-4xl sm:text-5xl brand-font text-red-600 mb-4">Round over</h2>
       <div class="bg-red-50 border-4 border-red-300 p-8 rounded-3xl shadow-2xl max-w-2xl">
         <p class="text-xl sm:text-2xl font-black leading-relaxed brand-font text-red-900 mb-2">
           No chances remaining, Agent <span id="fail-player-name"></span>!
         </p>
-        <p class="text-base sm:text-lg font-bold leading-relaxed text-red-800">
-          But don't worry! Keep in mind: **Product** is what you sell, **Price** is the cost, **Place** is where you sell, and **Promotion** is the advertising story. Let's take a deep breath and try again!
-        </p>
+        
       </div>
       <button onclick="resetGame()"
               class="mt-10 bg-red-600 hover:bg-red-700 text-white text-xl py-4 px-10 rounded-2xl font-extrabold shadow-lg transition transform hover:scale-105 active:scale-95">
-        Re-Register & Try Again 🔄
+        Try again
       </button>
     </div>
 
   </main>
 
-  <footer class="text-center text-stone-500 font-bold text-sm mb-6">
-    SCIS Elementary Marketplace Unit • Grade 4 Design Lab • Built with Randomization
-  </footer>
+  
 
   <script>
   // ─────────────────────────────────────────────────────────────────────────
